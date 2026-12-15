@@ -1,20 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IDEdit</title>
-  <style>
-    body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #f5f7fb; color: #18243a; font: 1.125rem/1.6 system-ui, sans-serif; }
-    main { width: min(42rem, calc(100% - 3rem)); padding-block: 3rem; }
-    h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.04em; }
-    p { color: #425674; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b12">
+<title>IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing</title>
+<meta name="description" content="Compare video edits frame by frame and explore how IDEdit measures and improves the preservation of source content, geometry and motion.">
+<meta property="og:title" content="IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://idedit-adobe.github.io/assets/comic-idedit-1.jpg">
+<meta property="og:description" content="Preserving source content, structure and motion in instruction-based video editing.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
 </head>
-<body>
-  <main>
-    <h1>IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing</h1>
-    <p>Project page coming soon.</p>
-  </main>
+<body id="top">
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="i-document" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h5m4 0h7M4 18h9m4 0h3M11 3v6m4 6v6"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v18M8 9l-3 3 3 3m8-6 3 3-3 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7 3 12l5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3l13 8q1 1 0 2L8 21Q6 22 6 20Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 5v14M17 5v14"/></symbol>
+</defs></svg>
+<a href="#explorer" class="skip">Skip to comparisons</a>
+<header><div class="navwrap">
+<a class="brand" href="#top" aria-label="IDEdit home"><img src="assets/mark.svg" width="34" height="34" alt="">IDEdit</a>
+<nav id="nav" aria-label="Main">
+<a href="#explorer">Explorer</a><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#results">Results</a>
+</nav>
+<a class="navcite" href="#citation"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> BibTeX</a>
+<button id="menu" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div class="backdrop" aria-hidden="true"><div class="film" id="film"></div></div>
+<div class="cover">
+<h1 id="headline"><span class="title-line"><span class="gradient">IDEdit:</span> IDentity-Preserving</span> Post-Training for Faithful Video Editing</h1>
+<div class="authors"><a href="https://openreview.net/profile?id=~Yidong_Huang1" target="_blank" rel="noopener">Yidong Huang<sup>1,2*</sup></a>
+<a href="https://openreview.net/profile?id=~Subhojyoti_Mukherjee1" target="_blank" rel="noopener">Subhojyoti Mukherjee<sup>1</sup></a>
+<a href="https://openreview.net/profile?id=~Krishna_Kumar_Singh4" target="_blank" rel="noopener">Krishna Kumar Singh<sup>1</sup></a>
+<a href="https://openreview.net/profile?id=~Trung_Bui1" target="_blank" rel="noopener">Trung Bui<sup>1</sup></a>
+<a href="https://openreview.net/profile?id=~Branislav_Kveton1" target="_blank" rel="noopener">Branislav Kveton<sup>1</sup></a>
+<a href="https://openreview.net/profile?id=~Yong_Jae_Lee2" target="_blank" rel="noopener">Yong Jae Lee<sup>1</sup></a>
+<a href="https://openreview.net/profile?id=~Mohit_Bansal2" target="_blank" rel="noopener">Mohit Bansal<sup>2</sup></a></div>
+<div class="orgs"><span><sup>1</sup> Adobe Research</span><span><sup>2</sup> University of North Carolina at Chapel Hill</span></div>
+<p class="intro">IDEdit helps video editors follow instructions while preserving the original scene’s content, structure, and motion.</p>
+<div class="actions"><a class="cta primary" href="#explorer"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Explore edits</a><button id="read" class="cta secondary"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> Read abstract</button></div>
+<div class="metrics">
+<div><strong>0.835</strong><span>Failure detection AUROC</span></div>
+<div><strong>200K</strong><span>Training pairs per model</span></div>
+<div><strong>+15.8<span> pp</span></strong><span>FiVE-Bench accuracy gain</span></div>
+<div><strong>+35.8<span> pp</span></strong><span>Preservation preference margin</span></div>
+</div>
+</div>
+</section>
+<section id="explorer" class="wrap block first">
+<div class="split"><div><h2>Interactive explorer</h2><p>Compare four sampled frames from each edit.</p></div>
+<div id="scenes" class="thumbs" role="group" aria-label="Scene"></div></div>
+<div class="explore-panel">
+<div class="prompt"><span class="pulse" aria-hidden="true"></span><span id="instruction" aria-live="polite"></span><span id="training"></span></div>
+<div id="compare" class="pair">
+<figure><img id="original" alt="Source frame" src="assets/comic-source-1.jpg"><figcaption>Source</figcaption></figure>
+<figure><img id="edited" alt="Edited frame" src="assets/comic-idedit-1.jpg"><figcaption id="editlabel">IDEdit</figcaption></figure>
+</div>
+<div class="bar">
+<div class="chips" id="models" role="group" aria-label="Editing method"></div>
+<div class="steps">
+<button class="round" id="play" aria-label="Play sampled frames"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+<button id="prev" aria-label="Previous frame"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button><span id="number"></span><button id="next" aria-label="Next frame"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+<button class="zoom" id="zoom" aria-label="Open larger comparison"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+</div></div>
+</div>
+<p class="detail" id="note"></p>
+</section>
+<section class="wrap block" id="gallery">
+<div class="split"><div><h2>Edit gallery</h2><p>Hover to see the source. Select a scene to drag the comparison slider.</p></div>
+<div id="filters" class="chips" role="group" aria-label="Gallery filter"></div></div>
+<div class="gallery" id="tiles"></div>
+</section>
+<section class="wrap block" id="method">
+<h2>Method</h2>
+<p class="lede">An editor can change every color in a scene and still preserve its structure. IDEdit uses the instruction to decide what should stay the same.</p>
+<div class="stages" id="stages" role="group" aria-label="Method stage"></div>
+<p id="explain" aria-live="polite"></p>
+<button class="diagram" id="diagram" aria-label="Enlarge method diagram"><img loading="lazy" src="assets/method.png" width="1984" height="987" alt="IDEdit compares depth, optical flow and regional appearance to score an edit, then uses this score to filter training data and reward policy updates."><span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+</section>
+<section class="wrap block" id="results">
+<div class="split"><h2>Results</h2><div class="chips" id="groups" role="group" aria-label="Experiment"></div></div>
+<div class="resultbox"><div class="split"><h3 id="question"></h3><select id="measure" aria-label="Evaluation metric"></select></div>
+<div id="chart" aria-live="polite"></div><p class="detail" id="explanation"></p></div>
+</section>
+<section class="wrap block" id="citation">
+<div class="split"><h2>BibTeX</h2><button class="secondary cta copy" id="copy" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy</button></div>
+<pre id="bib"><code>@misc{huang2026idedit,
+  title  = {{IDEdit}: {IDentity}-Preserving Post-Training for Faithful Video Editing},
+  author = {Huang, Yidong and Mukherjee, Subhojyoti and Singh, Krishna Kumar and
+            Bui, Trung and Kveton, Branislav and Lee, Yong Jae and Bansal, Mohit},
+  year   = {2026},
+  url    = {https://idedit-adobe.github.io/}
+}</code></pre>
+<p class="detail">* Work done during an internship at Adobe Research.</p>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#top" aria-label="IDEdit home"><img src="assets/mark.svg" width="34" height="34" alt="">IDEdit</a><a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="modalbar"><h3 id="modalTitle"></h3><button class="round" id="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="content"></div></dialog>
+<template id="abstract"><div class="prose"><p>Instruction-based video editing requires executing the desired transformation while preserving the underlying content, structure, and motion of the source video. However, existing evaluation and reward signals struggle to distinguish intended edits from unintended changes. Vision-language models often overlook subtle spatial and temporal distortions, while pixel-based metrics penalize legitimate appearance transformations.</p><p>To address these limitations, we introduce IDEdit, a task-aware, 4D-informed preservation score that explicitly evaluates regional appearance preservation and spatiotemporal structural consistency. By leveraging spatial masking, monocular depth estimation, and optical flow, IDEdit provides preservation signals that remain reliable under substantial appearance transformations. Beyond evaluation, we use these signals to improve video editing through preservation-guided data curation and reinforcement fine-tuning (RFT), where our 4D preservation score serves as a reward alongside instruction-following feedback.</p><p>Across roughly 2,000 edited videos, IDEdit achieves the highest preservation failure detection AUROC among automatic metrics (0.835 overall), while showing stronger alignment with human preservation judgments across local and global edits. At the same training budget of 200K video pairs, filtering with IDEdit raises Kiwi-Edit's FiVE-Bench editing accuracy from 42.4% to 58.2% and reduces perceptual error in unedited regions. As an RFT reward, IDEdit nearly halves structure distance relative to base Kiwi-Edit (85.48 to 43.57). Human evaluators also favor the resulting edits for preservation, with a net preference margin of 35.8 percentage points over the base model.</p></div></template>
 </body>
 </html>
