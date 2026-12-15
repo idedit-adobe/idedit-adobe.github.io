@@ -8,11 +8,11 @@
 <meta name="description" content="Compare video edits frame by frame and explore how IDEdit measures and improves the preservation of source content, geometry and motion.">
 <meta property="og:title" content="IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://idedit-adobe.github.io/assets/comic-idedit-1.jpg">
+<meta property="og:image" content="https://idedit-adobe.github.io/covers/A15.jpg">
 <meta property="og:description" content="Preserving source content, structure and motion in instruction-based video editing.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=video1">
+<script defer src="app.js?v=video1"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -58,37 +58,51 @@
 <div class="orgs"><span><sup>1</sup> Adobe Research</span><span><sup>2</sup> University of North Carolina at Chapel Hill</span></div>
 <p class="intro">IDEdit helps video editors follow instructions while preserving the original scene’s content, structure, and motion.</p>
 <div class="actions"><a class="cta primary" href="#explorer"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Explore edits</a><button id="read" class="cta secondary"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> Read abstract</button></div>
-<div class="metrics">
-<div><strong>0.835</strong><span>Failure detection AUROC</span></div>
-<div><strong>200K</strong><span>Training pairs per model</span></div>
-<div><strong>+15.8<span> pp</span></strong><span>FiVE-Bench accuracy gain</span></div>
-<div><strong>+35.8<span> pp</span></strong><span>Preservation preference margin</span></div>
+<div class="reel" id="reel" aria-label="Featured IDEdit videos">
+<a href="#explorer" data-clip="A15"><video muted loop playsinline preload="none" poster="covers/A15.jpg" src="previews/A15.mp4"></video><span>Turn the boat pink <svg class="icon"><use href="#i-arrow"/></svg></span></a>
+<a href="#explorer" data-clip="B03"><video muted loop playsinline preload="none" poster="covers/B03.jpg" src="previews/B03.mp4"></video><span>Animate the violinist <svg class="icon"><use href="#i-arrow"/></svg></span></a>
+<a href="#explorer" data-clip="A06"><video muted loop playsinline preload="none" poster="covers/A06.jpg" src="previews/A06.mp4"></video><span>Replace the crow with an owl <svg class="icon"><use href="#i-arrow"/></svg></span></a>
 </div>
+<div class="reel-foot"><a href="#gallery">Browse all 61 videos <svg class="icon"><use href="#i-down"/></svg></a><button id="motion" aria-label="Pause previews"></button></div>
 </div>
 </section>
-<section id="explorer" class="wrap block first">
-<div class="split"><div><h2>Interactive explorer</h2><p>Compare four sampled frames from each edit.</p></div>
-<div id="scenes" class="thumbs" role="group" aria-label="Scene"></div></div>
-<div class="explore-panel">
+<section id="explorer" class="wrap block first" aria-labelledby="exploreTitle">
+<div class="split">
+<h2 id="exploreTitle">Video explorer</h2>
+<div class="switcher"><button class="round" id="previous" aria-label="Previous example"><svg class="icon"><use href="#i-prev"/></svg></button>
+<select id="clip" aria-label="Choose example"></select>
+<button class="round" id="following" aria-label="Next example"><svg class="icon"><use href="#i-next"/></svg></button></div>
+</div>
+<video id="decoder" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+<div id="dock">
+<div class="explore-panel" id="panel">
 <div class="prompt"><span class="pulse" aria-hidden="true"></span><span id="instruction" aria-live="polite"></span><span id="training"></span></div>
-<div id="compare" class="pair">
-<figure><img id="original" alt="Source frame" src="assets/comic-source-1.jpg"><figcaption>Source</figcaption></figure>
-<figure><img id="edited" alt="Edited frame" src="assets/comic-idedit-1.jpg"><figcaption id="editlabel">IDEdit</figcaption></figure>
+<div class="view-options">
+<div class="chips" id="views" role="group" aria-label="Comparison layout"></div>
+<label id="choose">Compare with <select id="baseline" aria-label="Compare IDEdit with"></select></label>
 </div>
-<div class="bar">
-<div class="chips" id="models" role="group" aria-label="Editing method"></div>
+<div id="compare" class="pair" aria-label="Synchronized comparison"></div>
+<p id="failure" role="status" hidden>Video unavailable. <button id="retry">Try again</button> or <a id="download" download>download the comparison</a>.</p>
 <div class="steps">
-<button class="round" id="play" aria-label="Play sampled frames"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-<button id="prev" aria-label="Previous frame"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button><span id="number"></span><button id="next" aria-label="Next frame"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
-<button class="zoom" id="zoom" aria-label="Open larger comparison"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
-</div></div>
-</div>
-<p class="detail" id="note"></p>
+<button class="round" id="play" aria-label="Play comparison"></button>
+<button id="prev" aria-label="Previous frame" title="Previous frame"><svg class="icon"><use href="#i-prev"/></svg></button>
+<button id="next" aria-label="Next frame" title="Next frame"><svg class="icon"><use href="#i-next"/></svg></button>
+<input id="scrub" type="range" min="0" max="100" step="1" value="0" aria-label="Video frame">
+<output id="stamp" for="scrub"></output>
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button class="zoom" id="zoom" aria-label="Expand comparison" title="Expand comparison"><svg class="icon"><use href="#i-expand"/></svg></button>
+</div></div></div>
+<div class="legend"><p class="detail"><span id="context"></span> All views share one timeline. Shorter clips hold their final frame.</p><div class="share"><a id="permalink" aria-live="polite" href="#explorer"><svg class="icon"><use href="#i-copy"/></svg> Copy link</a><a href="#gallery">More videos <svg class="icon"><use href="#i-down"/></svg></a></div></div>
 </section>
 <section class="wrap block" id="gallery">
-<div class="split"><div><h2>Edit gallery</h2><p>Hover to see the source. Select a scene to drag the comparison slider.</p></div>
-<div id="filters" class="chips" role="group" aria-label="Gallery filter"></div></div>
+<div class="split">
+<div><h2>Video gallery</h2><p>Select a video to compare it with the source and other methods.</p></div>
+<div class="filters"><div id="filters" class="chips" role="group" aria-label="Training stage"></div><select id="benchmark" aria-label="Benchmark"></select></div>
+</div>
 <div class="gallery" id="tiles"></div>
+<div id="pagination"><span id="range" aria-live="polite"></span><div class="switcher">
+<button id="pagePrev" aria-label="Previous gallery page" class="round"><svg class="icon"><use href="#i-prev"/></svg></button><div id="pages"></div><button id="pageNext" aria-label="Next gallery page" class="round"><svg class="icon"><use href="#i-next"/></svg></button>
+</div></div>
 </section>
 <section class="wrap block" id="method">
 <h2>Method</h2>
@@ -99,6 +113,12 @@
 </section>
 <section class="wrap block" id="results">
 <div class="split"><h2>Results</h2><div class="chips" id="groups" role="group" aria-label="Experiment"></div></div>
+<div class="metrics">
+<div><strong>0.835</strong><span>Failure detection AUROC</span></div>
+<div><strong>200K</strong><span>Training pairs per model</span></div>
+<div><strong>+15.8<span> pp</span></strong><span>FiVE-Bench accuracy gain</span></div>
+<div><strong>+35.8<span> pp</span></strong><span>Preservation preference margin</span></div>
+</div>
 <div class="resultbox"><div class="split"><h3 id="question"></h3><select id="measure" aria-label="Evaluation metric"></select></div>
 <div id="chart" aria-live="polite"></div><p class="detail" id="explanation"></p></div>
 </section>
