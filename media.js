@@ -82,7 +82,6 @@ const clips = [
  {"id": "B08", "stage": "RFT", "prompt": "Change the weather to a starry night sky.", "fps": 16.0, "w": 400, "h": 218},
  {"id": "B09", "stage": "RFT", "prompt": "Convert the video to black and white", "fps": 16.0, "w": 400, "h": 218},
  {"id": "B10", "stage": "RFT", "prompt": "Render the video in an animated cartoon style.", "fps": 16.0, "w": 232, "h": 232},
- {"id": "B11", "stage": "RFT", "prompt": "Change the style of the video to Ghibli style", "fps": 16.0, "w": 400, "h": 218},
  {"id": "B12", "stage": "RFT", "prompt": "Render the video in pixar animation style.", "fps": 16.0, "w": 232, "h": 232},
  {"id": "B13", "stage": "RFT", "prompt": "Transform the video into an anime-style video", "fps": 16.0, "w": 400, "h": 218},
  {"id": "B14", "stage": "RFT", "prompt": "Render the video in an abstract painting style.", "fps": 16.0, "w": 232, "h": 232},
@@ -94,7 +93,7 @@ const names = {
  RFT: ['Source','IDEdit · RFT','Kiwi-Edit','Lucy-Edit','JoyEdit','VACE-14B','SANA-Streaming']
 };
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-const featured = ['B11','A04','A31','A08','A15','B03','A06','A17','A01','B04','B13','A11','A23','B06','A24','A30','A20','B09','A19','A43','A42','B16','A18','A10','B08','A26'];
+const featured = ['A20','A04','A31','A08','A15','B03','A06','A17','A01','A40','B13','A11','A23','A36','A24','A30','A14','A09','A19','A43','A42','B16','A18','A32','B05','A26'];
 const findClip = id => clips.find(c=>c.id===id);
 
 const video=el('decoder'), stage=el('compare');
