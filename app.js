@@ -259,14 +259,6 @@ const studies=[
    ['Motion fidelity','up',[.82,.83,.83,.84],2],
    ['Semantic fidelity','up',[.88,.89,.90,.92],2]
   ]
- },
- {
-  name:'Human study',corner:'IDEdit vs.',models:['Kiwi-Edit','Qwen RFT','VEFX RFT'],paired:true,
-  metrics:[
-   ['Content preservation','up',[67.9,64.8,59.6],1,'%'],
-   ['Instruction following','up',[65.8,89.1,58.6],1,'%'],
-   ['Overall preference','up',[70.8,89.2,62.0],1,'%']
-  ]
  }
 ];
 const compactTable=matchMedia('(max-width:760px)');
@@ -274,9 +266,9 @@ let currentStudy=0;
 function display(i){
  currentStudy=i;
  select('groups',i);
- const {name,corner,models,metrics,paired}=studies[i];
+ const {name,corner,models,metrics}=studies[i];
  const table=el('scores');
- table.setAttribute('aria-label',name+(paired?' · IDEdit preference':' · Kiwi-Edit results'));
+ table.setAttribute('aria-label',name+' · Kiwi-Edit results');
  const labels=metrics.map(([title,dir])=>{
   const up=dir==='up';
   return title+'&nbsp;<span class="direction" aria-label="'+(up?'Higher is better':'Lower is better')+'">'+(up?'↑':'↓')+'</span>';
@@ -285,14 +277,13 @@ function display(i){
   const optimum=(dir==='up'?Math.max:Math.min)(...values);
   return values.map(v=>{
    const value=v.toFixed(digits)+unit;
-   if(paired)return '<td><span class="preference">'+value+'</span></td>';
    return v===optimum?'<td><strong class="best">'+value+'</strong></td>':'<td>'+value+'</td>';
   });
  });
  const compact=compactTable.matches;
  const columns=compact?models:labels;
  const rows=compact?labels:models;
- const origin=compact&&!paired?'Metric':corner;
+ const origin=compact?'Metric':corner;
  table.innerHTML='<thead><tr><th scope="col">'+origin+'</th>'+columns.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead>'+
   '<tbody>'+rows.map((label,r)=>'<tr><th scope="row">'+label+'</th>'+columns.map((_,c)=>compact?cells[r][c]:cells[c][r]).join('')+'</tr>').join('')+'</tbody>';
 }
