@@ -255,6 +255,7 @@ const studies=[
   name:'RFT',corner:'Method',models:['Kiwi-Edit','+ Qwen3-VL-8B','+ VEFX-4B','+ IDEdit'],
   metrics:[
    ['Structure distance','down',[85.48,58.01,56.40,43.57],2],
+   ['Motion alignment','up',[-2.54,-2.21,-2.24,-2.03],2],
    ['Motion fidelity','up',[.82,.83,.83,.84],2],
    ['Semantic fidelity','up',[.88,.89,.90,.92],2]
   ]
