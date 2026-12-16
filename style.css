@@ -488,7 +488,8 @@ select:hover{border-color:#786987}
 }
 
 #groups{margin:28px 0 16px;gap:8px}
-#groups button{padding:8px 20px}
+#groups button{padding:8px 20px;scroll-margin-top:28px}
+#scores .preference{color:#dfd4ff;font-weight:650}
 #results .resultbox{margin:0;border-radius:16px}
 #results table{width:100%;border-spacing:0;table-layout:fixed;border-collapse:collapse;font-size:16px;text-align:center;font-variant-numeric:tabular-nums}
 #results table :is(th,td){padding:18px 8px;line-height:1.4;vertical-align:middle}
@@ -544,24 +545,8 @@ select:hover{border-color:#786987}
 .study{margin-top:48px;scroll-margin-top:28px}
 .study-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px 18px;margin-bottom:17px;flex-wrap:wrap}
 .study-heading h3{font-size:clamp(21px,2vw,26px)}
-.study-heading span,#preference-rule{font-size:14px;color:var(--muted)}
-#preference-rule{margin-top:10px}
+.study-heading span{font-size:14px;color:var(--muted)}
 #results .study-table th:first-child{text-align:left;width:25%}
-#results .preference-table td{color:#dfd4ff;font-weight:650}
-.votes{border-top:1px solid #303040}
-.votes summary{display:flex;align-items:center;gap:10px;width:fit-content;list-style:none;cursor:pointer;color:#dec9ff;font-size:14px;font-weight:550;padding:14px 24px}
-.votes summary::-webkit-details-marker{display:none}
-.votes summary:before{content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(-45deg);margin-right:2px}
-.votes[open] summary:before{transform:rotate(45deg) translate(-1px,-1px)}
-.votes summary:hover{color:#ffc5e1}
-#results .counts{font-size:14px}
-#results .counts :is(th,td){padding-block:12px}
-#results .counts th:first-child:not([scope=row]){width:20%}
-#results .counts th:nth-child(3){width:32%}
-#results .counts th[scope=row]{text-align:center;color:#cdcbd9;padding-inline:4px}
-#results .counts td:last-child{color:#e0d6ff;font-weight:600}
-#results .counts tbody+tbody{border-top:2px solid #39394b}
-#results .counts tbody tr:not(:first-child){border-color:#ffffff0e}
 #results .correlation-table th:first-child{width:36%}
 #results .correlation-table :is(th,td){padding-block:14px}
 #results .correlation-table .na{color:var(--muted)}
@@ -572,23 +557,14 @@ select:hover{border-color:#786987}
  .study{margin-top:36px}
  .study-heading{display:block;margin-bottom:13px}
  .study-heading span{display:block;margin-top:5px}
- .study-heading span,#preference-rule,.votes summary{font-size:13px}
- .votes summary{padding:14px}
- #results .counts{font-size:13px}
- #results .counts th:first-child:not([scope=row]){width:18%}
- #results .counts th:nth-child(3){width:36%}
+ .study-heading span{font-size:13px}
  #results .correlation-table th:first-child{width:40%}
  #results .reference th span{display:block}
 }
 @media(max-width:540px){
  #results .study-table thead th{font-size:clamp(10px,2.8vw,13px);overflow-wrap:normal;hyphens:auto}
  #results .study-table th:first-child{padding-left:9px}
- #results .preference-table th:first-child{width:21%}
  #results .correlation-table{font-size:13px}
  #results .correlation-table th:first-child{width:40%}
  #results .correlation-table :is(th,td){padding-block:12px}
- #results .counts,#results .counts tbody th{font-size:clamp(10px,2.7vw,12px)}
- #results .counts th[scope=row]{padding-inline:1px;hyphens:auto;overflow-wrap:normal}
- #results .counts td:last-child{white-space:nowrap}
- .votes summary{padding:13px 10px}
 }

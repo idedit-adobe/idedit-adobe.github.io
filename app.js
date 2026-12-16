@@ -242,7 +242,7 @@ makeChoices('stages',stages.map(([name],i)=>[name,'<span>0'+(i+1)+'</span>'+name
 
 const studies=[
  {
-  name:'SFT',corner:'Method',models:['Kiwi-Edit','+ Raw Goku','+ IDEdit filtering'],
+  name:'SFT',id:'sft',corner:'Method',models:['Kiwi-Edit','+ Raw Goku','+ IDEdit filtering'],
   metrics:[
    ['Editing accuracy','up',[53.5,42.4,58.2],1,'%'],
    ['Structure distance','down',[46.2,29.4,27.4],1],
@@ -252,12 +252,20 @@ const studies=[
   ]
  },
  {
-  name:'RFT',corner:'Method',models:['Kiwi-Edit','+ Qwen3-VL-8B','+ VEFX-4B','+ IDEdit'],
+  name:'RFT',id:'rft',corner:'Method',models:['Kiwi-Edit','+ Qwen3-VL-8B','+ VEFX-4B','+ IDEdit'],
   metrics:[
    ['Structure distance','down',[85.48,58.01,56.40,43.57],2],
    ['Motion alignment','up',[-2.54,-2.21,-2.24,-2.03],2],
    ['Motion fidelity','up',[.82,.83,.83,.84],2],
    ['Semantic fidelity','up',[.88,.89,.90,.92],2]
+  ]
+ },
+ {
+  name:'Human Evaluation',id:'human-evaluation',corner:'IDEdit vs.',models:['Kiwi-Edit','Qwen RFT','VEFX RFT'],paired:true,
+  metrics:[
+   ['Content preservation','up',[67.9,64.8,59.6],1,'%'],
+   ['Instruction following','up',[65.8,89.1,58.6],1,'%'],
+   ['Overall preference','up',[70.8,89.2,62.0],1,'%']
   ]
  }
 ];
@@ -266,9 +274,9 @@ let currentStudy=0;
 function display(i){
  currentStudy=i;
  select('groups',i);
- const {name,corner,models,metrics}=studies[i];
+ const {name,corner,models,metrics,paired}=studies[i];
  const table=el('scores');
- table.setAttribute('aria-label',name+' · Kiwi-Edit results');
+ table.setAttribute('aria-label',paired?'IDEdit preference rates. Ties and skips count as half a vote per model.':name+' · Kiwi-Edit results');
  const labels=metrics.map(([title,dir])=>{
   const up=dir==='up';
   return title+'&nbsp;<span class="direction" aria-label="'+(up?'Higher is better':'Lower is better')+'">'+(up?'↑':'↓')+'</span>';
@@ -277,19 +285,35 @@ function display(i){
   const optimum=(dir==='up'?Math.max:Math.min)(...values);
   return values.map(v=>{
    const value=v.toFixed(digits)+unit;
+   if(paired)return '<td><span class="preference">'+value+'</span></td>';
    return v===optimum?'<td><strong class="best">'+value+'</strong></td>':'<td>'+value+'</td>';
   });
  });
  const compact=compactTable.matches;
  const columns=compact?models:labels;
  const rows=compact?labels:models;
- const origin=compact?'Metric':corner;
+ const origin=compact&&!paired?'Metric':corner;
  table.innerHTML='<thead><tr><th scope="col">'+origin+'</th>'+columns.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead>'+
   '<tbody>'+rows.map((label,r)=>'<tr><th scope="row">'+label+'</th>'+columns.map((_,c)=>compact?cells[r][c]:cells[c][r]).join('')+'</tr>').join('')+'</tbody>';
 }
-makeChoices('groups',studies.map(s=>[s.name]),display);
+makeChoices('groups',studies.map(s=>[s.name]),i=>{
+ display(i);
+ history.replaceState(history.state,'','#'+studies[i].id);
+});
+studies.forEach(({id},i)=>{
+ const button=el('groups').children[i];
+ button.id=id;
+ button.setAttribute('aria-controls','scores');
+});
+function studyFromHash(){
+ return studies.findIndex(s=>location.hash==='#'+s.id);
+}
+window.addEventListener('hashchange',()=>{
+ const i=studyFromHash();
+ if(i>=0)display(i);
+});
 compactTable.addEventListener('change',()=>display(currentStudy));
-display(0);
+display(Math.max(0,studyFromHash()));
 let resetCopy;
 el('copy').onclick=async()=>{
  const b=el('copy'),bib=el('bib');let copied=false;
