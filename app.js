@@ -256,8 +256,7 @@ const studies=[
   metrics:[
    ['Structure distance','down',[85.48,58.01,56.40,43.57],2],
    ['Motion fidelity','up',[.82,.83,.83,.84],2],
-   ['Semantic fidelity','up',[.88,.89,.90,.92],2],
-   ['Instruction following','up',[3.89,3.72,3.74,3.74],2]
+   ['Semantic fidelity','up',[.88,.89,.90,.92],2]
   ]
  },
  {
