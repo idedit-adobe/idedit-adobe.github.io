@@ -469,3 +469,24 @@ select:hover{border-color:#786987}
 @media(max-width:640px){.actions .cta{padding-inline:11px}}
 @media(max-width:390px){.actions .cta{padding-inline:8px}.actions .icon{width:13px;height:13px}}
 @media(max-width:338px){.actions .cta{padding-inline:8px;font-size:11px}}
+
+#compare[aria-busy=true]:after{z-index:4}
+.compare-cta{display:inline-flex;align-items:center;gap:5px;font-weight:550;color:#e5c8ff}
+.compare-cta:hover{color:#ffb9da}
+.compare-cta .icon{width:1.06em;height:1.06em}
+#compareLink{font-size:14px;margin-right:8px}
+@media(max-width:780px){
+ nav{gap:16px}
+ #compareLink span{display:none}
+ #compareLink{padding:7px;margin-right:0;font-size:16px}
+}
+@media(max-width:640px){
+ nav.open{gap:min(4vw,20px);font-size:clamp(12px,3.45vw,14px)}
+ #player .modalbar{gap:3px}
+ #player .player-actions{gap:1px}
+}
+@media(max-width:365px){
+ #player .modalbar{padding-inline:6px}
+ #player .switcher{gap:2px}
+ #player .switcher select{font-size:11px}
+}

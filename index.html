@@ -11,8 +11,9 @@
 <meta property="og:image" content="https://idedit-adobe.github.io/pairs/B11.jpg">
 <meta property="og:description" content="Preserving source content, structure and motion in instruction-based video editing.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=paper4">
-<script defer src="app.js?v=paper4"></script>
+<link rel="stylesheet" href="style.css?v=compare5">
+<script defer src="media.js?v=compare5"></script>
+<script defer src="app.js?v=compare5"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -38,7 +39,7 @@
 <header><div class="navwrap">
 <a class="brand" href="#top" aria-label="IDEdit home"><img src="assets/mark.svg" width="34" height="34" alt="">IDEdit</a>
 <nav id="nav" aria-label="Main">
-<a href="#method">Method</a><a href="#gallery">Gallery</a><a href="#results">Results</a>
+<a href="#method">Method</a><a href="#gallery">Gallery</a><a href="comparisons.html">Comparisons</a><a href="#results">Results</a>
 </nav>
 <a class="navcite" href="#citation"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> BibTeX</a>
 <button id="menu" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -84,7 +85,7 @@
 </section>
 <section class="wrap block" id="gallery">
 <div class="split">
-<div><h2>Video gallery</h2><p>Open a pair to compare other methods or step through the frames.</p></div>
+<div><h2>Video gallery</h2><p>Open a pair to inspect the edit or <a class="compare-cta" href="comparisons.html">compare baselines <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>.</p></div>
 <div class="filters"><div id="filters" class="chips" role="group" aria-label="Training stage"></div><select id="benchmark" aria-label="Benchmark"></select><button class="motion" id="galleryMotion" aria-label="Pause previews"></button></div>
 </div>
 <div class="gallery" id="tiles"></div>
@@ -98,6 +99,7 @@
 <select id="clip" aria-label="Choose example"></select>
 <button class="round" id="following" aria-label="Next example"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button></div>
 <div class="player-actions">
+<a id="compareLink" class="compare-cta" href="comparisons.html" aria-label="Compare baselines" title="Compare baselines"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Baselines</span></a>
 <a id="permalink" aria-label="Copy link" aria-live="polite" href="#gallery" title="Copy link"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy link</span></a>
 <button id="dismiss" class="round" aria-label="Close comparison" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
 </div></div>
