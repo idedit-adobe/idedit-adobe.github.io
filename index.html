@@ -8,11 +8,11 @@
 <meta name="description" content="Compare video edits frame by frame and explore how IDEdit measures and improves the preservation of source content, geometry and motion.">
 <meta property="og:title" content="IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://idedit-adobe.github.io/pairs/A15.jpg">
+<meta property="og:image" content="https://idedit-adobe.github.io/pairs/B11.jpg">
 <meta property="og:description" content="Preserving source content, structure and motion in instruction-based video editing.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=pairs2">
-<script defer src="app.js?v=pairs2"></script>
+<link rel="stylesheet" href="style.css?v=paper4">
+<script defer src="app.js?v=paper4"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -38,7 +38,7 @@
 <header><div class="navwrap">
 <a class="brand" href="#top" aria-label="IDEdit home"><img src="assets/mark.svg" width="34" height="34" alt="">IDEdit</a>
 <nav id="nav" aria-label="Main">
-<a href="#gallery">Videos</a><a href="#method">Method</a><a href="#results">Results</a>
+<a href="#method">Method</a><a href="#gallery">Gallery</a><a href="#results">Results</a>
 </nav>
 <a class="navcite" href="#citation"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> BibTeX</a>
 <button id="menu" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -48,34 +48,41 @@
 <div class="backdrop" aria-hidden="true"><div class="film" id="film"></div></div>
 <div class="cover">
 <h1 id="headline"><span class="title-line"><span class="gradient">IDEdit:</span> IDentity-Preserving</span> Post-Training for Faithful Video Editing</h1>
-<div class="authors"><a href="https://openreview.net/profile?id=~Yidong_Huang1" target="_blank" rel="noopener">Yidong Huang<sup>1,2*</sup></a>
-<a href="https://openreview.net/profile?id=~Subhojyoti_Mukherjee1" target="_blank" rel="noopener">Subhojyoti Mukherjee<sup>1</sup></a>
-<a href="https://openreview.net/profile?id=~Krishna_Kumar_Singh4" target="_blank" rel="noopener">Krishna Kumar Singh<sup>1</sup></a>
-<a href="https://openreview.net/profile?id=~Trung_Bui1" target="_blank" rel="noopener">Trung Bui<sup>1</sup></a>
-<a href="https://openreview.net/profile?id=~Branislav_Kveton1" target="_blank" rel="noopener">Branislav Kveton<sup>1</sup></a>
-<a href="https://openreview.net/profile?id=~Yong_Jae_Lee2" target="_blank" rel="noopener">Yong Jae Lee<sup>1</sup></a>
-<a href="https://openreview.net/profile?id=~Mohit_Bansal2" target="_blank" rel="noopener">Mohit Bansal<sup>2</sup></a></div>
+<div class="authors"><a href="https://owenh-unc.github.io/" target="_blank" rel="noopener">Yidong Huang<sup>1,2*</sup></a>
+<a href="https://subhojyoti.github.io/" target="_blank" rel="noopener">Subhojyoti Mukherjee<sup>1</sup></a>
+<a href="https://krsingh.cs.ucdavis.edu/" target="_blank" rel="noopener">Krishna Kumar Singh<sup>1</sup></a>
+<a href="https://sites.google.com/site/trungbuistanford/" target="_blank" rel="noopener">Trung Bui<sup>1</sup></a>
+<a href="https://bkveton.com/" target="_blank" rel="noopener">Branislav Kveton<sup>1</sup></a>
+<a href="https://pages.cs.wisc.edu/~yongjaelee/" target="_blank" rel="noopener">Yong Jae Lee<sup>1</sup></a>
+<a href="https://www.cs.unc.edu/~mbansal/" target="_blank" rel="noopener">Mohit Bansal<sup>2</sup></a></div>
 <div class="orgs"><span><sup>1</sup> Adobe Research</span><span><sup>2</sup> University of North Carolina at Chapel Hill</span></div>
 <p class="intro">IDEdit helps video editors follow instructions while preserving the original scene’s content, structure, and motion.</p>
-<div class="actions"><a class="cta primary" href="#gallery"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Browse 61 videos</a><button id="read" class="cta secondary"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> Read abstract</button></div>
+<div class="actions"><button type="button" class="cta primary" disabled><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> arXiv <span class="status">(Coming soon)</span></button><button type="button" class="cta secondary" disabled><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Code <span class="status">(Coming soon)</span></button></div>
 <div class="reel" id="reel" aria-label="Featured video comparisons">
-<a class="featured" href="?clip=A15" data-clip="A15" aria-label="Turn the boat pink" aria-haspopup="dialog">
-<span class="preview"><video muted loop playsinline preload="none" poster="featured/A15.jpg" src="featured/A15.mp4" aria-hidden="true"></video>
+<a class="featured" href="?clip=B11" data-clip="B11" aria-label="Change the style of the video to Ghibli style" aria-haspopup="dialog">
+<span class="preview"><video muted loop playsinline preload="none" poster="featured/B11.jpg" src="featured/B11.mp4" aria-hidden="true"></video>
 <span class="label">Source</span><span class="label edit">IDEdit</span></span>
-<span class="brief">Turn the boat pink <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a>
-<a class="featured" href="?clip=B03" data-clip="B03" aria-label="Animate the violinist" aria-haspopup="dialog">
-<span class="preview"><video muted loop playsinline preload="none" poster="featured/B03.jpg" src="featured/B03.mp4" aria-hidden="true"></video>
+<span class="brief">Change the style of the video to Ghibli style <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a>
+<a class="featured" href="?clip=A04" data-clip="A04" aria-label="Change the color of the bus to purple" aria-haspopup="dialog">
+<span class="preview"><video muted loop playsinline preload="none" poster="featured/A04.jpg" src="featured/A04.mp4" aria-hidden="true"></video>
 <span class="label">Source</span><span class="label edit">IDEdit</span></span>
-<span class="brief">Animate the violinist <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a>
-<a class="featured" href="?clip=A06" data-clip="A06" aria-label="Replace the crow with an owl" aria-haspopup="dialog">
-<span class="preview"><video muted loop playsinline preload="none" poster="featured/A06.jpg" src="featured/A06.mp4" aria-hidden="true"></video>
+<span class="brief">Change the color of the bus to purple <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a>
+<a class="featured" href="?clip=A31" data-clip="A31" aria-label="Make it Pixar style" aria-haspopup="dialog">
+<span class="preview"><video muted loop playsinline preload="none" poster="featured/A31.jpg" src="featured/A31.mp4" aria-hidden="true"></video>
 <span class="label">Source</span><span class="label edit">IDEdit</span></span>
-<span class="brief">Replace the crow with an owl <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a>
+<span class="brief">Make it Pixar style <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a>
 </div>
 <div class="reel-foot"><button class="motion" id="motion" aria-label="Pause previews"></button></div>
 </div>
 </section>
-<section class="wrap block first" id="gallery">
+<section class="wrap block first" id="method">
+<div class="split"><h2>Method</h2><button type="button" id="read" class="navcite" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-document"/></svg> Abstract</button></div>
+<p class="lede">An editor can change every color in a scene and still preserve its structure. IDEdit uses the instruction to decide what should stay the same.</p>
+<div class="stages" id="stages" role="group" aria-label="Method stage"></div>
+<p id="explain" aria-live="polite"></p>
+<button class="diagram" id="diagram" aria-label="Enlarge method diagram"><img loading="lazy" src="assets/method.png" width="1984" height="987" alt="IDEdit compares depth, optical flow and regional appearance to score an edit, then uses this score to filter training data and reward policy updates."><span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+</section>
+<section class="wrap block" id="gallery">
 <div class="split">
 <div><h2>Video gallery</h2><p>Open a pair to compare other methods or step through the frames.</p></div>
 <div class="filters"><div id="filters" class="chips" role="group" aria-label="Training stage"></div><select id="benchmark" aria-label="Benchmark"></select><button class="motion" id="galleryMotion" aria-label="Pause previews"></button></div>
@@ -114,13 +121,6 @@
 </div></div>
 <p class="detail" id="method-note"><span id="context"></span> Shorter clips hold their final frame.</p>
 </dialog>
-<section class="wrap block" id="method">
-<h2>Method</h2>
-<p class="lede">An editor can change every color in a scene and still preserve its structure. IDEdit uses the instruction to decide what should stay the same.</p>
-<div class="stages" id="stages" role="group" aria-label="Method stage"></div>
-<p id="explain" aria-live="polite"></p>
-<button class="diagram" id="diagram" aria-label="Enlarge method diagram"><img loading="lazy" src="assets/method.png" width="1984" height="987" alt="IDEdit compares depth, optical flow and regional appearance to score an edit, then uses this score to filter training data and reward policy updates."><span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
-</section>
 <section class="wrap block" id="results">
 <div class="split"><h2>Results</h2><div class="chips" id="groups" role="group" aria-label="Experiment"></div></div>
 <div class="metrics">

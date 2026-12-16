@@ -96,7 +96,7 @@ const names = {
  RFT: ['Source','IDEdit · RFT','Kiwi-Edit','Lucy-Edit','JoyEdit','VACE-14B','SANA-Streaming']
 };
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-const featured = ['A15','B03','A06','A08','B11','A04','A17','A01','B04','B13','A11','A23','B06','A24','A30','A20','B09','A19','A43','A42','B16','A18','A10','B08','A26'];
+const featured = ['B11','A04','A31','A08','A15','B03','A06','A17','A01','B04','B13','A11','A23','B06','A24','A30','A20','B09','A19','A43','A42','B16','A18','A10','B08','A26'];
 const findClip = id => clips.find(c=>c.id===id);
 const priority = [...featured.slice(3,11), ...featured.slice(0,3), ...featured.slice(11)];
 const ordered = [...priority.map(findClip), ...clips.filter(c=>!featured.includes(c.id))];

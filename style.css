@@ -330,7 +330,7 @@ select:hover{border-color:#786987}
 .motion:hover{background:#ffffff0e;color:white}
 #galleryMotion{border:1px solid #ffffff2e;width:34px;height:34px;flex:none}
 #galleryMotion span{display:none}
-#gallery{padding-top:32px}
+#method{padding-top:32px}
 #gallery h2+p{font-size:15px}
 .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px;align-items:stretch}
 .tile{display:flex;flex-direction:column}
@@ -404,7 +404,7 @@ select:hover{border-color:#786987}
  .cover{padding-top:30px}
  .intro{font-size:15px}
  .motion{font-size:12px}
- #gallery{padding-top:25px}
+ #method{padding-top:25px}
  .gallery{margin-top:19px}
  .filters{justify-content:flex-start;gap:9px}
  .filters .chips{width:100%}
@@ -437,3 +437,35 @@ select:hover{border-color:#786987}
  #pages button{width:21px}
  #player .switcher .round,#dismiss{width:26px;height:26px}
 }
+
+.actions button.primary:disabled{color:#201526;background:linear-gradient(108deg,#ffacc0,#c3b1ff)}
+
+
+.actions .cta{gap:8px;white-space:nowrap;padding-inline:22px}
+.actions .primary{min-width:126px}
+.actions .icon{width:18px;height:18px}
+.actions .status{font-size:.83em;letter-spacing:0;font-weight:500}
+.actions button:disabled{cursor:default;border-color:#ffffff36;color:#eeeef6;background:#1a1927e8}
+.actions .secondary .status{color:#c6c3d7}
+.actions .primary .status{color:#452443}
+@media(max-width:640px){
+ .actions .cta{gap:6px;padding-inline:14px}
+ .actions .primary{min-width:98px}
+ .actions .icon{width:16px;height:16px}
+}
+@media(max-width:390px){
+ .actions .cta{gap:4px;padding-inline:10px;font-size:12px}
+ .actions .icon{width:14px;height:14px}
+}
+@media(max-width:338px){
+ .actions .cta{padding-inline:9px}
+ .actions .cta .icon{display:none}
+}
+
+.featured{display:flex;flex-direction:column}
+.featured .brief{flex:1;line-height:1.32}
+.featured .preview{flex-shrink:0}
+#method #read{color:#e0def1}
+@media(max-width:640px){.actions .cta{padding-inline:11px}}
+@media(max-width:390px){.actions .cta{padding-inline:8px}.actions .icon{width:13px;height:13px}}
+@media(max-width:338px){.actions .cta{padding-inline:8px;font-size:11px}}
