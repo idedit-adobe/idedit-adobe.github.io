@@ -24,7 +24,6 @@ function reflect(){
  if(baseline!=='Kiwi-Edit')url.searchParams.set('baseline',baseline);
  if(layout)url.searchParams.set('view',layouts[layout]);
  if(filter)url.searchParams.set('stage',filters[filter]);
- if(el('benchmark').value)url.searchParams.set('benchmark',el('benchmark').value);
  if(location.protocol!=='file:')history.replaceState(null,'',url);
  clearTimeout(copyTimer);
  el('permalink').href=url.href;
@@ -140,12 +139,11 @@ function checkRail(){
  el('rail-right').disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;
 }
 function refresh(preferred){
- const bench=el('benchmark').value;
- list=allClips.filter(c=>(!filter||c.stage===filters[filter])&&(!bench||c.bench===bench));
+ list=allClips.filter(c=>!filter||c.stage===filters[filter]);
  const rail=el('scenes');
  rail.replaceChildren();el('clip').replaceChildren();
  for(const c of list){
-  el('clip').add(new Option(c.id+' · '+c.stage+' · '+c.bench,c.id));
+  el('clip').add(new Option(c.id+' · '+c.stage,c.id));
   const b=document.createElement('button');
   b.title=c.prompt;b.setAttribute('aria-label',c.id+' · '+c.prompt);
   const image=new Image();image.alt='';image.loading='lazy';image.src='covers/'+c.id+'.jpg';
@@ -159,21 +157,14 @@ function refresh(preferred){
  }
  choose(list.includes(preferred)?preferred:list[0]);
 }
-function setStage(i,preferred=active,benchmark=el('benchmark').value){
- filter=i;select('filters',filter);
- const available=allClips.filter(c=>!i||c.stage===filters[i]);
- const sets=new Set(available.map(c=>c.bench));
- el('benchmark').replaceChildren(new Option('All benchmarks',''));
- for(const s of sets)el('benchmark').add(new Option(s,s));
- if(sets.has(benchmark))el('benchmark').value=benchmark;
- refresh(preferred);
+function setStage(i,preferred=active){
+ filter=i;select('filters',filter);refresh(preferred);
 }
 makeChoices('filters',filters.map((s,i)=>[s+' · '+clips.filter(c=>!i||c.stage===s).length]),i=>setStage(i));
 makeChoices('views',[['Side by side'],['Slider'],['All methods']],i=>{layout=i;render()});
 el('clip').onchange=e=>choose(findClip(e.target.value));
 el('previous').onclick=()=>next(-1);
 el('following').onclick=()=>next(1);
-el('benchmark').onchange=()=>refresh(active);
 el('scenes').addEventListener('scroll',checkRail,{passive:true});
 window.addEventListener('resize',checkRail);
 for(const [name,direction] of [['rail-left',-1],['rail-right',1]]){
@@ -189,4 +180,4 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();next(e.key==='ArrowLeft'?-1:1);
  }
 });
-setStage(filter,initial,params.get('benchmark')===initial.bench?initial.bench:'');
+setStage(filter,initial);

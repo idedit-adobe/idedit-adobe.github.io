@@ -6,7 +6,7 @@ body.compare-page{background:radial-gradient(ellipse 68% 400px at 17% 2%,#281b39
 #comparison{background:var(--panel);border:1px solid #383647;border-radius:18px;box-shadow:0 12px 52px #05030d3b;scroll-margin-top:14px}
 .toolbar{padding:17px 20px 0;justify-content:space-between}
 .toolbar .switcher{flex:none}
-.toolbar #clip{min-width:191px;border-color:#383747}
+.toolbar #clip{min-width:125px;border-color:#383747}
 .toolbar #views{margin-left:auto;flex-wrap:nowrap}
 .toolbar #permalink{margin:0;padding:8px 3px 8px 16px;border-left:1px solid #373546;align-self:center;white-space:nowrap}
 .compare-page .prompt{padding:17px 22px 18px;align-items:flex-start}
@@ -103,10 +103,6 @@ body.compare-page{background:radial-gradient(ellipse 68% 400px at 17% 2%,#281b39
  .comparison-main{padding:26px 0 40px;width:92%}
  .page-top{gap:16px;margin-bottom:15px}
  .page-top h1{font-size:clamp(26px,7.3vw,35px)}
- .page-top .filters{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px}
- .page-top .filters .chips{gap:3px;flex-wrap:nowrap}
- .page-top #filters button{font-size:clamp(10px,2.9vw,13px);padding:7px 8px}
- .page-top #benchmark{width:100%;font-size:12px;white-space:nowrap;text-overflow:ellipsis;padding:7px 4px}
  .toolbar{padding:12px 11px 0;gap:9px}
  .toolbar .switcher{gap:4px}
  .toolbar #permalink{font-size:14px}
@@ -138,9 +134,6 @@ body.compare-page{background:radial-gradient(ellipse 68% 400px at 17% 2%,#281b39
  .footnote{font-size:13px}
 }
 @media(max-width:374px){
- .page-top .filters{display:flex;flex-wrap:wrap}
- .page-top #filters button{font-size:12px;padding:6px 11px}
- .page-top #benchmark{max-width:160px}
  .toolbar #views button{font-size:11px}
  .toolbar .round{width:28px;height:28px}
  #compare:not(.slider) figcaption{font-size:10px}
@@ -155,4 +148,9 @@ body.compare-page{background:radial-gradient(ellipse 68% 400px at 17% 2%,#281b39
  .toolbar #clip{font-size:10.5px}
  .toolbar #permalink{padding-inline:1px}
  .toolbar .switcher{gap:2px}
+}
+
+@media(max-width:640px){
+ .page-top #filters{gap:6px}
+ .page-top #filters button{font-size:13px;padding:7px 13px}
 }

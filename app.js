@@ -127,7 +127,7 @@ function openClip(id,items,fromUrl=false){
  if(!items.some(c=>c.id===id))return;
  playlist=items;
  el('clip').replaceChildren();
- for(const c of items)el('clip').add(new Option(c.id+' · '+c.stage+' · '+c.bench,c.id));
+ for(const c of items)el('clip').add(new Option(c.id+' · '+c.stage,c.id));
  el('previous').disabled=el('following').disabled=items.length===1;
  if(!fromUrl && location.protocol!=='file:'){
   const link=new URL(location.href);
@@ -190,8 +190,7 @@ let filter=0,page=0;
 const pageSize=8;
 function showCards(){
  select('filters',filter);
- const bench=el('benchmark').value;
- filtered=ordered.filter(c=>(!filter||c.stage===filters[filter])&&(!bench||c.bench===bench));
+ filtered=ordered.filter(c=>!filter||c.stage===filters[filter]);
  const list=filtered;
  const pages=Math.ceil(list.length/pageSize);
  const first=page*pageSize;
@@ -202,9 +201,9 @@ function showCards(){
  for(const c of list.slice(first,first+pageSize)){
   const a=document.createElement('a');
   a.dataset.clip=c.id;a.className='tile';a.href='?clip='+c.id;
-  a.innerHTML='<span class="preview"><video playsinline muted loop preload="none" poster="pairs/'+c.id+'.jpg" src="pairs/'+c.id+'.mp4" aria-hidden="true"></video><span class="label">Source</span><span class="label edit">IDEdit</span></span><span class="brief"><span class="prompt-short"></span>'+icon('expand')+'</span><span class="meta">'+c.stage+' · '+c.bench+'</span>';
+  a.innerHTML='<span class="preview"><video playsinline muted loop preload="none" poster="pairs/'+c.id+'.jpg" src="pairs/'+c.id+'.mp4" aria-hidden="true"></video><span class="label">Source</span><span class="label edit">IDEdit</span></span><span class="brief"><span class="prompt-short"></span>'+icon('expand')+'</span><span class="meta">'+c.id+' · '+c.stage+'</span>';
   a.querySelector('.prompt-short').textContent=c.prompt;
-  a.title=c.id+' · '+c.bench+' · '+c.prompt;
+  a.title=c.id+' · '+c.prompt;
   a.setAttribute('aria-label','Compare '+c.id+' · '+c.stage+' · '+c.prompt);
   a.setAttribute('aria-haspopup','dialog');
   el('tiles').append(a);activateCard(a,()=>filtered);
@@ -226,15 +225,9 @@ function goTo(n){
 }
 function applyFilter(i){
  filter=i;page=0;
- const before=el('benchmark').value;
- const sets=new Set(clips.filter(c=>!i||c.stage===filters[i]).map(c=>c.bench));
- el('benchmark').replaceChildren(new Option('All benchmarks',''));
- for(const s of sets)el('benchmark').add(new Option(s,s));
- if(sets.has(before))el('benchmark').value=before;
  showCards();
 }
 makeChoices('filters',filters.map((s,i)=>[s+' · '+clips.filter(c=>!i||c.stage===s).length]),applyFilter);
-el('benchmark').onchange=()=>{page=0;showCards()};
 el('pagePrev').onclick=()=>goTo(page-1);
 el('pageNext').onclick=()=>goTo(page+1);
 applyFilter(0);restoreLink();
@@ -247,37 +240,65 @@ const stages=[
 function showStage(i){select('stages',i);el('explain').textContent=stages[i][1]}
 makeChoices('stages',stages.map(([name],i)=>[name,'<span>0'+(i+1)+'</span>'+name]),showStage,'stage');showStage(0);
 
-// Values transcribed from Tables 1–3 and 18 of the manuscript.
 const studies=[
- ['Detection','Detecting preservation failures',
-  ['IDEdit','Gemini-3.1','Qwen3.8-27B','VEFX-32B','DINO','SSIM'],
-  [['Overall AUROC',[.835,.816,.773,.768,.610,.640],1,3],['Local AUROC',[.826,.797,.790,.750,.620,.630],1,3],['Global AUROC',[.739,.735,.656,.680,.690,.660],1,3]],
-  'Higher is better. Three annotators rated each of roughly 2,000 edited videos. AUROC measures how well each metric separates preservation failures from successful edits.',[0]],
- ['SFT','Training on filtered video pairs',
-  ['Kiwi-Edit','+ Raw Goku','+ IDEdit filtering'],
-  [['Editing accuracy ↑',[53.5,42.4,58.2],100,1,'%'],['Structure distance ↓',[46.2,29.4,27.4],50,1],['PSNR-U ↑',[18.2,22.9,23.1],25,1],['LPIPS-U ↓',[177.4,107.3,99.9],200,1],['SSIM-U ↑',[61.2,75.3,77.1],100,1]],
-  'FiVE-Bench results for Kiwi-Edit. With 200K training pairs in both fine-tuning runs, filtering raises accuracy from 42.4% to 58.2%, a gain of 15.8 percentage points. The arrows indicate the preferred direction.',[2]],
- ['RFT','Comparing reinforcement rewards',
-  ['Kiwi-Edit','+ Qwen3-VL-8B','+ VEFX-4B','+ IDEdit'],
-  [['Structure distance ↓',[85.48,58.01,56.40,43.57],100,2],['Motion fidelity ↑',[.82,.83,.83,.84],1,2],['Semantic fidelity ↑',[.88,.89,.90,.92],1,2],['Instruction following ↑',[3.89,3.72,3.74,3.74],5,2]],
-  'On 193 global style edits, IDEdit reduces structure distance from 85.48 to 43.57. The base editor scores highest on instruction following. Arrows indicate the preferred direction.',[3]],
- ['Human study','How often did people prefer IDEdit?',
-  ['vs. Kiwi-Edit','vs. Qwen reward','vs. VEFX reward'],
-  [['Preservation',[67.9,64.8,59.6],100,1,'%'],['Instruction following',[65.8,89.1,58.6],100,1,'%'],['Overall quality',[70.8,89.2,62.0],100,1,'%']],
-  'Three judgments per comparison on 193 video pairs. Ties and skips count as half a vote for each model. For preservation against Kiwi-Edit, 67.9% corresponds to a net preference margin of 35.8 percentage points.',[0,1,2]]
-];
-function display(i){
- const [,title,labels,metrics,note,hi]=studies[i];
- select('groups',i);el('question').textContent=title;
- const picker=el('measure');picker.replaceChildren();
- metrics.forEach(([m],j)=>picker.add(new Option(m,String(j))));
- function plot(){
-  const [,values,max,digits,suffix='']=metrics[+picker.value];
-  el('chart').innerHTML=labels.map((label,j)=>'<div class="result '+(hi.includes(j)?'highlight':'')+'"><span>'+label+'</span><span class="track"><span class="fill" style="width:'+(100*values[j]/max)+'%"></span></span><strong>'+values[j].toFixed(digits)+suffix+'</strong></div>').join('');
+ {
+  name:'SFT',corner:'Method',models:['Kiwi-Edit','+ Raw Goku','+ IDEdit filtering'],
+  metrics:[
+   ['Editing accuracy','up',[53.5,42.4,58.2],1,'%'],
+   ['Structure distance','down',[46.2,29.4,27.4],1],
+   ['PSNR-U','up',[18.2,22.9,23.1],1],
+   ['LPIPS-U','down',[177.4,107.3,99.9],1],
+   ['SSIM-U','up',[61.2,75.3,77.1],1]
+  ]
+ },
+ {
+  name:'RFT',corner:'Method',models:['Kiwi-Edit','+ Qwen3-VL-8B','+ VEFX-4B','+ IDEdit'],
+  metrics:[
+   ['Structure distance','down',[85.48,58.01,56.40,43.57],2],
+   ['Motion fidelity','up',[.82,.83,.83,.84],2],
+   ['Semantic fidelity','up',[.88,.89,.90,.92],2],
+   ['Instruction following','up',[3.89,3.72,3.74,3.74],2]
+  ]
+ },
+ {
+  name:'Human study',corner:'IDEdit vs.',models:['Kiwi-Edit','Qwen RFT','VEFX RFT'],paired:true,
+  metrics:[
+   ['Content preservation','up',[67.9,64.8,59.6],1,'%'],
+   ['Instruction following','up',[65.8,89.1,58.6],1,'%'],
+   ['Overall preference','up',[70.8,89.2,62.0],1,'%']
+  ]
  }
- picker.onchange=plot;plot();el('explanation').textContent=note;
+];
+const compactTable=matchMedia('(max-width:760px)');
+let currentStudy=0;
+function display(i){
+ currentStudy=i;
+ select('groups',i);
+ const {name,corner,models,metrics,paired}=studies[i];
+ const table=el('scores');
+ table.setAttribute('aria-label',name+(paired?' · IDEdit preference':' · Kiwi-Edit results'));
+ const labels=metrics.map(([title,dir])=>{
+  const up=dir==='up';
+  return title+'&nbsp;<span class="direction" aria-label="'+(up?'Higher is better':'Lower is better')+'">'+(up?'↑':'↓')+'</span>';
+ });
+ const cells=metrics.map(([,dir,values,digits,unit=''])=>{
+  const optimum=(dir==='up'?Math.max:Math.min)(...values);
+  return values.map(v=>{
+   const value=v.toFixed(digits)+unit;
+   if(paired)return '<td><span class="preference">'+value+'</span></td>';
+   return v===optimum?'<td><strong class="best">'+value+'</strong></td>':'<td>'+value+'</td>';
+  });
+ });
+ const compact=compactTable.matches;
+ const columns=compact?models:labels;
+ const rows=compact?labels:models;
+ const origin=compact&&!paired?'Metric':corner;
+ table.innerHTML='<thead><tr><th scope="col">'+origin+'</th>'+columns.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead>'+
+  '<tbody>'+rows.map((label,r)=>'<tr><th scope="row">'+label+'</th>'+columns.map((_,c)=>compact?cells[r][c]:cells[c][r]).join('')+'</tr>').join('')+'</tbody>';
 }
-makeChoices('groups',studies.map(([k])=>[k]),display);display(0);
+makeChoices('groups',studies.map(s=>[s.name]),display);
+compactTable.addEventListener('change',()=>display(currentStudy));
+display(0);
 let resetCopy;
 el('copy').onclick=async()=>{
  const b=el('copy'),bib=el('bib');let copied=false;

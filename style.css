@@ -96,16 +96,7 @@ figcaption.ours,.tag.ours{background:#20152dd9;color:#ffc2e1;border-color:#ffacd
 .diagram{display:block;background:#fff;position:relative;overflow:hidden;border-radius:15px;margin-top:20px;padding:8px;width:100%;cursor:zoom-in}
 .diagram img{width:100%;height:auto}
 .diagram span{position:absolute;right:10px;top:10px;background:#0c0c14c9;color:white}
-.resultbox{padding:30px}
 select{padding-right:36px;max-width:100%;border-radius:10px;white-space:normal}
-#chart{display:grid;gap:16px;margin:28px 0}
-.result{display:grid;grid-template-columns:176px 1fr 64px;align-items:center;gap:16px;font-size:15px;color:#c2c2d2}
-.result .track{display:block;position:relative;height:14px;background:#242431;border-radius:4px;overflow:hidden}
-.fill{background:#716e8a;display:block;height:100%;border-radius:4px;transform-origin:left;animation:grow .45s ease-out}
-@keyframes grow{from{transform:scaleX(0)}}
-.highlight .fill{background:var(--grad)}.highlight,.result strong{color:#fff}
-.result strong{text-align:right;font-variant-numeric:tabular-nums}
-.resultbox p{max-width:unset;border-top:1px solid var(--line);padding-top:18px}
 .copy{padding:9px 16px;font-size:14px;min-height:40px}
 pre{margin-top:22px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.8;border-radius:14px;color:#d9d6ec;letter-spacing:0;padding:24px;font-size:14px}
 footer{border-top:1px solid var(--line);padding:30px 0 36px;color:#cac7db;font-size:14px}
@@ -155,8 +146,6 @@ h1{font-size:clamp(32px,5.1vw,40px)}
 figcaption,.tag{top:8px;left:8px;font-size:12px;padding:7px 9px}
 .slider .tag.ours{right:8px}
 .stage{font-size:15px;gap:8px}.lede{font-size:16px}
-.resultbox{padding:20px}.result{grid-template-columns:140px 1fr 55px;font-size:13px;gap:10px}
-.result .track{height:11px}
 .split h3{font-size:20px}
 }
 @media(max-width:640px){
@@ -181,8 +170,7 @@ h2{font-size:28px}h2+p{font-size:15px;margin-top:8px}
 .caption{font-size:13px;line-height:1.35;gap:4px;margin:7px 0 0}.caption .icon{display:none}
 .stages{gap:8px}.stage{font-size:14px;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 0}
 #explain,.lede{font-size:15px}#explain{min-height:0}.diagram{border-radius:8px;padding:3px}
-.resultbox{padding:17px 12px}.result{grid-template-columns:110px 1fr 43px;font-size:12px;gap:6px}.result .track{height:10px}
-.resultbox .split{gap:12px}#chart{gap:12px;margin:20px 0}.detail{font-size:13px}
+.detail{font-size:13px}
 pre{padding:16px;font-size:12px}.copy{min-height:36px;padding:6px 13px}
 .modalbar{padding:12px 14px;gap:12px}.modalbar h3{font-size:17px}.prose{font-size:15px;padding:0 16px 18px}
 }
@@ -193,7 +181,7 @@ pre{padding:16px;font-size:12px}.copy{min-height:36px;padding:6px 13px}
 .backdrop:after{background:linear-gradient(0deg,var(--bg) 0%,#0b0b12ec 23%,#0b0b1235 60%,#0b0b1233),radial-gradient(ellipse 63% 78% at 50% 40%,#0d0d18 20%,#0d0d18f5 44%,#0e0d18bd 70%,#0b0b1654 100%)}
 .metrics{text-align:center;max-width:none;margin-top:30px}
 #decoder{position:absolute;width:1px;height:1px;pointer-events:none;opacity:.001}
-.switcher select,#choose select,.filters select{padding:7px 12px;line-height:1.35}
+.switcher select,#choose select{padding:7px 12px;line-height:1.35}
 .switcher select{font-variant-numeric:tabular-nums;text-align:center}
 .view-options{padding:0 22px 18px}
 #choose{color:var(--muted);font-size:14px}
@@ -271,7 +259,6 @@ select:hover{border-color:#786987}
  #speed{font-size:12px;padding:4px 1px}
  .filters{width:100%;justify-content:space-between}
  .filters button{padding:7px 10px}
- .filters select{max-width:100%;font-size:13px}
  #pagination{flex-direction:column;gap:14px;margin-top:22px}
  #pages{gap:3px}
  #pages button{width:29px;height:29px}
@@ -408,7 +395,6 @@ select:hover{border-color:#786987}
  .gallery{margin-top:19px}
  .filters{justify-content:flex-start;gap:9px}
  .filters .chips{width:100%}
- .filters select{flex:auto}
  .tile .brief{padding:11px 13px 3px}
  .tile .meta{padding:0 13px 10px;font-size:12px}
  #permalink span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -489,4 +475,53 @@ select:hover{border-color:#786987}
  #player .modalbar{padding-inline:6px}
  #player .switcher{gap:2px}
  #player .switcher select{font-size:11px}
+}
+
+#groups{margin:28px 0 16px;gap:8px}
+#groups button{padding:8px 20px}
+#results .resultbox{margin:0;border-radius:16px}
+#scores{width:100%;border-spacing:0;table-layout:fixed;border-collapse:collapse;font-size:16px;text-align:center;font-variant-numeric:tabular-nums}
+#scores th,#scores td{padding:18px 8px;line-height:1.4;vertical-align:middle}
+#scores thead{background:#1b1b2a}
+#scores thead th{font-size:14px;font-weight:550;color:#d0cfdf;text-wrap:balance}
+#scores th:first-child{text-align:left;padding-left:24px;width:21%}
+#scores tbody tr{border-top:1px solid #303040}
+#scores tbody th{color:#eeedf6;font-weight:500}
+#scores td{color:#c6c4d7}
+#scores .direction{color:#e3c6ff;font-weight:700;font-size:1.12em;line-height:1}
+#scores .best{font-weight:710;color:#ffc5e1;background:#47283f;border-radius:7px;display:inline-block;min-width:70px;padding:4px 10px;margin:-4px 0}
+#scores .preference{font-weight:600;color:#dfd4ff}
+#scores tbody tr:hover{background:#ffffff04}
+#results .metrics div{padding-inline:8px}
+#results .metrics div>span{text-wrap:balance}
+@media(max-width:1020px){
+ #scores{font-size:14px}
+ #scores th:first-child{padding-left:15px}
+ #scores th,#scores td{padding:15px 6px}
+ #scores thead th{font-size:13px}
+}
+@media(max-width:760px){
+ #scores th:first-child{width:29%;padding-left:14px}
+ #scores thead th{overflow-wrap:anywhere}
+ #scores th,#scores td{padding:14px 5px}
+ #scores .best{min-width:0;padding:4px 6px}
+ #results .resultbox{border-radius:12px}
+ #groups{margin-top:22px}
+ #groups button{padding:7px 16px}
+}
+@media(max-width:540px){
+ #scores{font-size:clamp(11px,3.25vw,14px)}
+ #scores thead th{font-size:clamp(10px,2.9vw,13px)}
+ #scores th:first-child{padding-left:9px;width:29%;overflow-wrap:anywhere}
+ #scores th,#scores td{padding:13px 2px}
+ #scores .best{padding:3px 4px;border-radius:5px}
+ #scores tbody th{font-size:clamp(10.5px,3vw,13px)}
+ #groups{gap:6px}
+ #groups button{padding:7px 13px}
+ #results .metrics div{padding-inline:4px}
+}
+#player .switcher select{min-width:110px}
+@media(max-width:640px){
+ #gallery .filters{justify-content:space-between;flex-wrap:nowrap}
+ #gallery #filters{width:auto}
 }
